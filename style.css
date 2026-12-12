@@ -334,7 +334,7 @@ main { position: relative; z-index: 2; animation: fadeIn 1.2s ease both; }
 .polaroid.reveal { transform: translateY(40px) rotate(var(--r, 0deg)); }
 .polaroid.reveal.in { transform: rotate(var(--r, 0deg)); }
 .polaroid.reveal.in:hover, .polaroid:hover { transform: rotate(0) scale(1.05); box-shadow: 0 30px 60px -12px rgba(255, 79, 129, 0.45); z-index: 2; }
-.polaroid img, .polaroid .ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; background: #f4e3ea; }
+.polaroid img, .polaroid .ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 25%; border-radius: 2px; background: #f4e3ea; }
 .polaroid .ph {
   display: grid; place-items: center; align-content: center; gap: 6px; text-align: center;
   background: linear-gradient(135deg, #ffd1e3, #ff9ec4 60%, #ffb38a);

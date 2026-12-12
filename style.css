@@ -210,8 +210,10 @@ main { position: relative; z-index: 2; animation: fadeIn 1.2s ease both; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .scroll-down {
-  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-  color: var(--muted); text-decoration: none; font-size: 0.95rem;
+  position: absolute; bottom: 30px; left: 0; right: 0;
+  width: max-content; margin-inline: auto;
+  color: var(--blush); text-decoration: none; font-size: 1rem;
+  text-shadow: 0 0 12px rgba(255, 79, 129, 0.6);
   display: flex; flex-direction: column; align-items: center;
   opacity: 0; animation: up 1s 2.6s ease forwards;
 }
@@ -453,6 +455,10 @@ main { position: relative; z-index: 2; animation: fadeIn 1.2s ease both; }
 }
 
 /* ============ موبايل ============ */
+@media (max-width: 700px) {
+  .hero { padding-bottom: 150px; }
+  .scroll-down { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 @media (max-width: 480px) {
   .gate-card { padding: 30px 18px 24px; }
   .date-inputs input { width: 58px; height: 58px; font-size: 1.4rem; }

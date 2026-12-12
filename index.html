@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12061a">
+  <title>إلى مريم 🤍</title>
+  <meta name="claude:search" content="A romantic gift website in Arabic that opens with a date password lock, then an envelope animation. Inside are floating hearts, a love letter typed out letter by letter, a time-together counter, a story timeline, a polaroid photo gallery, flip cards and a playful final question. Dark plum and rose colours with calligraphic type, like a digital love letter or anniversary page.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <canvas id="bg-hearts" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ================= 🔐 بوابة كلمة السر ================= -->
+  <section id="gate" class="screen">
+    <div class="gate-card" id="gate-card">
+      <div class="lock" id="lock" aria-hidden="true">
+        <div class="shackle"></div>
+        <div class="lock-body"><span class="lock-heart">❤</span></div>
+      </div>
+      <h1 class="gate-title">في حاجة مستنياكي هنا يا <span class="name"></span> 💌</h1>
+      <p class="gate-sub">عشان تفتحيها، اكتبي تاريخ أول يوم اتعرفنا فيه</p>
+
+      <form id="gate-form" autocomplete="off" novalidate>
+        <div class="date-inputs" dir="ltr">
+          <label><span>يوم</span><input id="in-d" inputmode="numeric" maxlength="2" placeholder="--" aria-label="اليوم"></label>
+          <i>/</i>
+          <label><span>شهر</span><input id="in-m" inputmode="numeric" maxlength="2" placeholder="--" aria-label="الشهر"></label>
+          <i>/</i>
+          <label class="year"><span>سنة</span><input id="in-y" inputmode="numeric" maxlength="4" placeholder="----" aria-label="السنة"></label>
+        </div>
+        <button type="submit" class="btn btn-primary">افتحي 🔓</button>
+      </form>
+      <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
+      <p class="gate-hint" id="gate-hint"></p>
+    </div>
+  </section>
+
+  <!-- ================= 💌 الجواب ================= -->
+  <section id="intro" class="screen hidden">
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الجواب">
+        <div class="env-back"></div>
+        <div class="env-paper"><p>إلى أجمل <b class="name"></b><br>في الدنيا كلها 🤍</p></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">❤</div>
+      </div>
+    </div>
+    <p class="intro-tip">دوسي على الجواب 💌</p>
+  </section>
+
+  <!-- ================= ❤️ الموقع ================= -->
+  <main id="main" class="hidden">
+
+    <section class="hero" id="hero">
+      <p class="hero-pre">إلى حبيبتي</p>
+      <h1 class="hero-name" id="hero-name"></h1>
+      <p class="hero-sub"><span id="hero-sub"></span><span class="caret"></span></p>
+      <a href="#counter" class="scroll-down">انزلي تحت<span>⌄</span></a>
+    </section>
+
+    <section class="section" id="counter">
+      <h2 class="section-title reveal">بقالنا مع بعض</h2>
+      <div class="divider reveal">❤</div>
+      <div class="counter-grid reveal">
+        <div class="count-box"><b id="c-y">0</b><span>سنة</span></div>
+        <div class="count-box"><b id="c-mo">0</b><span>شهر</span></div>
+        <div class="count-box"><b id="c-d">0</b><span>يوم</span></div>
+        <div class="count-box"><b id="c-h">0</b><span>ساعة</span></div>
+        <div class="count-box"><b id="c-mi">0</b><span>دقيقة</span></div>
+        <div class="count-box"><b id="c-s">0</b><span>ثانية</span></div>
+      </div>
+      <p class="counter-note reveal">يعني <b id="c-total">0</b> يوم وقلبي ملكك من يوم <b id="c-since"></b></p>
+    </section>
+
+    <section class="section" id="lines">
+      <h2 class="section-title reveal">كلام من القلب</h2>
+      <div class="divider reveal">❤</div>
+      <div class="quote-box reveal" id="quote-box">
+        <span class="quote-mark">❝</span>
+        <p class="quote" id="quote"></p>
+        <div class="quote-dots" id="quote-dots"></div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <h2 class="section-title reveal">جواب ليكي</h2>
+      <div class="divider reveal">❤</div>
+      <div class="paper reveal" id="paper">
+        <div class="tape"></div>
+        <div class="letter-text"><span id="letter-text"></span><span class="caret dark"></span></div>
+        <p class="signature" id="signature"></p>
+        <p class="paper-tip" id="paper-tip">دوسي على الجواب عشان تقريه كله</p>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <h2 class="section-title reveal">حكايتنا</h2>
+      <div class="divider reveal">❤</div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="section" id="gallery">
+      <h2 class="section-title reveal">أحلى لحظاتنا</h2>
+      <div class="divider reveal">❤</div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="section" id="reasons">
+      <h2 class="section-title reveal">حاجات بحبها فيكي</h2>
+      <div class="divider reveal">❤</div>
+      <p class="section-sub reveal">اقلبي الكروت 💗 <span id="reasons-count"></span></p>
+      <div class="reasons-grid" id="reasons-grid"></div>
+      <p class="reasons-done" id="reasons-done">وكل يوم بلاقي سبب جديد 🤍</p>
+    </section>
+
+    <section class="section" id="question">
+      <h2 class="section-title reveal">سؤال أخير…</h2>
+      <div class="divider reveal">❤</div>
+      <p class="q-text reveal" id="q-text"></p>
+      <div class="q-area reveal" id="q-area">
+        <button class="btn btn-primary btn-yes" id="btn-yes">أكيد ❤️</button>
+        <button class="btn btn-ghost btn-no" id="btn-no">لأ</button>
+      </div>
+      <p class="q-answer" id="q-answer"></p>
+    </section>
+
+    <footer class="footer">
+      <p>معمول بكل الحب <span class="beat">❤</span> من <b id="f-me"></b> لـ <b class="name"></b></p>
+    </footer>
+  </main>
+
+  <!-- ================= 🎵 المشغل ================= -->
+  <div class="player hidden" id="player">
+    <div class="disc" id="disc"><span>♥</span></div>
+    <div class="track">
+      <b id="track-title">…</b>
+      <small id="track-artist"></small>
+    </div>
+    <button class="p-btn" id="p-prev" aria-label="اللي قبلها">
+      <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg>
+    </button>
+    <button class="p-btn main" id="p-play" aria-label="تشغيل/إيقاف">
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <button class="p-btn" id="p-next" aria-label="اللي بعدها">
+      <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+    </button>
+  </div>
+
+  <!-- ================= 🖼️ عرض الصور ================= -->
+  <div class="lightbox hidden" id="lightbox">
+    <button class="lb-close" id="lb-close" aria-label="قفل">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="اللي قبلها">›</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="اللي بعدها">‹</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
